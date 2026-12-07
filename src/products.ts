@@ -1,7 +1,7 @@
 import { pool } from "./database"
 import { Product } from "./types"
 
-type ProductInput = Omit<Products, "productId">;
+type ProductInput = Omit<Product, "productId">;
 
 export async function createProduct(product: ProductInput): Promise<Product> {
     
@@ -65,7 +65,7 @@ export async function getProductById(productId: number): Promise<Product> {
     return result.rows[0];
 }
 
-export async function updateProduct(productId: number product: ProductInput): Promise<Product> {
+export async function updateProduct(productId: number, product: ProductInput): Promise<Product> {
     if(!Number.isInteger(productId) || productId <= 0) {
         throw new Error("Id inválido");
     }
