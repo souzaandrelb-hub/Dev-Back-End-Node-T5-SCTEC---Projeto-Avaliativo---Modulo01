@@ -7,21 +7,21 @@ export async function createCustomer(customer: CustomerInput): Promise<Customer>
 
     // Validações
 
-    if (!customer.name.trim()) {
+    if(!customer.name.trim()) {
         throw new Error("Nome é obrigatório");
     }
 
-    if (!customer.email.trim()) {
+    if(!customer.email.trim()) {
         throw new Error("E-mail é obrigatório");
 
     }
 
-    if (!customer.cpf.trim()) {
+    if(!customer.cpf.trim()) {
         throw new Error("CPF é obrigatório");
     }
 
     const emailRegex = /\S+@\S+\.\S+/;
-    if (!emailRegex.test(customer.email)) {
+    if(!emailRegex.test(customer.email)) {
         throw new Error("E-mail inválido");
     }
 
@@ -36,12 +36,16 @@ export async function createCustomer(customer: CustomerInput): Promise<Customer>
             INSERT INTO customers (name, email, cpf) VALUES ($1, $2, $3) 
             RETURNING customer_id AS "customerId", name, email, cpf
         `,
-        [customer.name, customer.email, customer.cpf],
+        [
+            customer.name, 
+            customer.email, 
+            customer.cpf
+        ],
     );
 
     if(result.rows.length === 0) {
         throw new Error("Não foi possível cadastrar o cliente")
-    };
+    }
 
     return result.rows[0];
 }
@@ -49,7 +53,8 @@ export async function createCustomer(customer: CustomerInput): Promise<Customer>
 export async function getAllCustomers(): Promise<Customer[]> { 
     const result = await pool.query<Customer>(
         `
-            SELECT customer_id AS "customerId", name, email, cpf FROM customers
+            SELECT customer_id AS "customerId", name, email, cpf 
+            FROM customers
             ORDER BY customer_id
         `
     );
@@ -65,8 +70,8 @@ export async function getCustomerById(customerId: number): Promise<Customer> {
     }
     const result = await pool.query<Customer>(
         `
-        SELECT customer_id AS "customerId", name, email, cpf FROM customers
-        WHERE customer_id = $1;
+            SELECT customer_id AS "customerId", name, email, cpf FROM customers
+            WHERE customer_id = $1;
         `,
         [customerId]
     );
@@ -83,10 +88,10 @@ export async function updateCustomer(customerId:number, customer: CustomerInput)
 
     const result = await pool.query<Customer>(
         `
-        UPDATE customers 
-        SET name = $1, email = $2, cpf = $3
-        WHERE customer_id = $4
-        RETURNING customer_id AS "customerId", name, email, cpf
+            UPDATE customers 
+            SET name = $1, email = $2, cpf = $3
+            WHERE customer_id = $4
+            RETURNING customer_id AS "customerId", name, email, cpf
         `,
         [
             customer.name, 
@@ -110,9 +115,9 @@ export async function deleteCustomer (customerId: number): Promise<void> {
     }
     const result = await pool.query<Customer>(
         `
-        DELETE FROM customers 
-        WHERE customer_id = $1
-        RETURNING *
+            DELETE FROM customers 
+            WHERE customer_id = $1
+            RETURNING *
         `,
         [
             customerId
