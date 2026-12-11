@@ -23,7 +23,8 @@ export async function createProduct(product: ProductInput): Promise<Product> {
             RETURNING product_id as "productId", name, price
         `,
         [
-            product.name, product.price
+            product.name, 
+            product.price
         ]
         
     );
@@ -36,9 +37,9 @@ export async function createProduct(product: ProductInput): Promise<Product> {
 export async function getAllProducts(): Promise<Product[]> {
     const result = await pool.query<Product> (
         `
-        SELECT product_id AS "productId", name, price
-        FROM products
-        ORDER BY product_Id 
+            SELECT product_id AS "productId", name, price
+            FROM products
+            ORDER BY product_Id 
         `
        
     );
@@ -52,9 +53,9 @@ export async function getProductById(productId: number): Promise<Product> {
     }
     const result = await pool.query<Product>(
         `
-        SELECT product_id AS "productId", name, price
-        FROM products
-        WHERE product_id = $1;       
+            SELECT product_id AS "productId", name, price
+            FROM products
+            WHERE product_id = $1;       
         `,
 
         [ 
