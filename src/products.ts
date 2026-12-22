@@ -18,9 +18,9 @@ export async function createProduct(product: ProductInput): Promise<Product> {
 
     const result = await pool.query<Product>(
         ` 
-            INSERT INTO products (name, price) 
+            INSERT INTO products (name, unit_price) 
             VALUES ($1, $2)
-            RETURNING product_id as "productId", name, price
+            RETURNING product_id as "productId", name, unit_price
         `,
         [
             product.name, 
@@ -37,7 +37,7 @@ export async function createProduct(product: ProductInput): Promise<Product> {
 export async function getAllProducts(): Promise<Product[]> {
     const result = await pool.query<Product> (
         `
-            SELECT product_id AS "productId", name, price
+            SELECT product_id AS "productId", name, unit_price
             FROM products
             ORDER BY product_Id 
         `
@@ -53,7 +53,7 @@ export async function getProductById(productId: number): Promise<Product> {
     }
     const result = await pool.query<Product>(
         `
-            SELECT product_id AS "productId", name, price
+            SELECT product_id AS "productId", name, unit_price
             FROM products
             WHERE product_id = $1;       
         `,
@@ -62,7 +62,9 @@ export async function getProductById(productId: number): Promise<Product> {
             productId
         ]
     )
-
+    if(result.rows.length === 0) {
+        throw new Error("Produto não encontrado");
+    }
     return result.rows[0];
 }
 
@@ -75,7 +77,7 @@ export async function updateProduct(productId: number, product: ProductInput): P
             UPDATE products
             SET name = $1, price = $2
             WHERE product_id = $3
-            RETURNIN product_id AS "productId", name, price
+            RETURNIN product_id AS "productId", name, unit_price
         
         `,
         [

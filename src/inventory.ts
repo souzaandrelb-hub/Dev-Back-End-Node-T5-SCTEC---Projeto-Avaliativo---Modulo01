@@ -27,9 +27,9 @@ export async function createInventory(
 
   const result = await pool.query<Inventory>(
     `
-            INSERT INTO inventory (product_Id, quantity, minimum_stock) 
+            INSERT INTO inventory (product_id, quantity, minimum_stock) 
             VALUES ($1, $2, $3)
-            RETURNING product_id AS "productId", quantity, minimum_stock AS "minimumStock"
+            RETURNING product_id AS "productId", quantity, minimum_stock AS "minimumStock";
         `,
 
     [productId, quantity, minimumStock],
@@ -82,9 +82,7 @@ export async function addStock(
   }
 
   const inventory = await getInventoryByProductId(productId);
-  if (!inventory) {
-    throw new Error("Não existe estoque para este produto");
-  }
+  
 
   if (!Number.isInteger(quantity) || quantity <= 0) {
     throw new Error("Quantidade inválida");
@@ -130,6 +128,7 @@ export async function removeStock(
             UPDATE inventory
             SET quantity = quantity - $2
             WHERE product_id = $1
+            AND quantity >= $2
             RETURNING product_id AS "productId", quantity, 
             minimum_stock AS "minimumStock"
         `,
