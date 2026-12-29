@@ -29,7 +29,7 @@ CREATE TABLE order_item (
 	FOREIGN KEY (order_id)
 	REFERENCES orders(order_id)
 	ON DELETE RESTRICT,
-	product_id INTEGER NOT NULL UNIQUE,
+	product_id INTEGER NOT NULL,
 	CONSTRAINT fk_products_order_item
 	FOREIGN KEY (product_id)
 	REFERENCES products(product_id) 

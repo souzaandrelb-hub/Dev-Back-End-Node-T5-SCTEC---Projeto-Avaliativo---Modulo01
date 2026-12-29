@@ -93,8 +93,8 @@ main();
 // Inserir produtos
 async function testCreateProduct(): Promise<Product> {
   const product = await createProduct({
-    name: "caneta esferográfica azul/preta",
-    price: 2.5,
+    name: "Baquetas Vic Firth American Classic 5A",
+    price: 119.90
   });
   console.log(product);
   return product;
@@ -115,8 +115,8 @@ async function testGetProductById(id: number): Promise<void> {
 // Atualizar produto
 async function testUpdateProduct(id: number): Promise<void> {
   const product = await updateProduct(id, {
-    name: "Caneta esferográfica preta/azul/vermelha",
-    price: 2.6,
+    name: "Baquetas Vic Firth American Classic 5A",
+    price: 110.00,
   });
   console.log(product);
 }
